@@ -128,3 +128,20 @@ activities:
   org_en: GEO Blue Planet Asian Office
   role: 사무국장
   role_en: Head of Asian Office
+awards:
+- date: 2024-08
+  group: 수상
+  title: 학술발표대회 논문상
+  org: 한국연안방재학회
+- date: 2022-04
+  group: 수상
+  title: 표창장
+  org: 한국해양수산개발원
+- date: 2019-09
+  group: 수상
+  title: 학술발표대회 우수논문상
+  org: 대한교통학회
+- date: 2022-11
+  group: 특허
+  title: AIS 정보에 기반한 주요항로 연결망 추출 장치 및 방법
+  number: 제10-2466119호

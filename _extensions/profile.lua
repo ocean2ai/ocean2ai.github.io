@@ -420,6 +420,25 @@ function views.activities(profile)
   return section("대외활동", "Professional Activities", table.concat(body))
 end
 
+function views.awards(profile)
+  local order, groups = {}, {}
+  for _, item in ipairs(profile.awards or {}) do
+    local name = str(item.group) or "기타"
+    if not groups[name] then
+      groups[name] = {}
+      order[#order + 1] = name
+    end
+    local number = str(item.number)
+    table.insert(groups[name], row(date(item.date), str(item.title),
+      join(" · ", item.org, number and ("등록번호 " .. number)), str(item.title_en)))
+  end
+  local body = {}
+  for _, name in ipairs(order) do
+    body[#body + 1] = tag("h3", "p-group no-anchor", name) .. list(groups[name])
+  end
+  return section("수상·특허", "Awards & Patents", table.concat(body))
+end
+
 function views.contact(profile)
   local email = str((profile.basic or {}).email)
   if not email then return "" end
