@@ -61,7 +61,7 @@ career:
   end: '2020'
   org: 명지대학교
   org_en: Myongji University
-  role: 초빙교수 겸 수석연구원
+  role: 객원교수 겸 수석연구원
 - start: '2017'
   end: '2018'
   org: 아주대학교
@@ -74,7 +74,7 @@ career:
 - start: '2011'
   end: '2015'
   org: Hasselt University
-  role: 박사과정 연구원
+  role: 박사급 연구원
 - start: '2007'
   end: '2008'
   org: 국토연구원
@@ -129,6 +129,10 @@ activities:
   role: 사무국장
   role_en: Head of Asian Office
 awards:
+- date: 2026-11
+  group: 수상
+  title: 2025년 추계공동학술대회 우수발표상
+  org: 해양환경안전학회
 - date: 2024-08
   group: 수상
   title: 학술발표대회 논문상
