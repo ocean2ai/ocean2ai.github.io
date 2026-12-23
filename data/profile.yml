@@ -1,0 +1,117 @@
+# archive에서 자동으로 만든 파일. 직접 고치지 않는다.
+basic:
+  name: 조성진
+  name_en: Dr. Cho Sung-Jin
+  affiliation: 한국해양수산개발원(KMI)
+  affiliation_en: Korea Maritime Institute (KMI)
+  department: 해양정책연구실
+  department_en: Marine Policy Research Division
+  position: 부연구위원
+  position_en: Associate Research Fellow
+  email: sjcho@kmi.re.kr
+intro:
+  ko: 바다를 누가, 어디서, 어떻게 쓸지 정하는 일을 연구합니다. 해양공간계획에 공간정보와 AI를 접목해, 더 나은 정책 판단을 돕는 방법을 찾고 있습니다.
+  en: I study how we decide who uses the sea, where, and how. I bring geospatial information and AI into marine spatial planning to support better policy decisions.
+interests:
+- topic: msp
+  name: 해양공간계획·정책
+  keywords:
+  - 해양공간계획(MSP)
+  - 해양공간정책
+  question: 서로 부딪히는 바다 이용을 어떤 기준으로 조정할 것인가
+  status: ongoing
+- topic: marine-ai
+  name: 해양 AI·GeoAI
+  keywords:
+  - 해양 AI 모델
+  - GeoAI
+  - LLM 기반 공간분석
+  - 자연어 GIS(NL2GIS)
+  - 위성영상 기반 해양 모니터링
+  question: AI의 공간분석 결과를 정책 판단에 어디까지 믿고 쓸 수 있는가
+  status: ongoing
+- topic: digital-twin
+  name: 디지털 트윈·시뮬레이션
+  keywords:
+  - 해양 디지털 트윈
+  - 마이크로 시뮬레이션
+  question: 계획을 바꾸면 바다 이용이 어떻게 달라질지 미리 볼 수 있는가
+  status: ongoing
+- topic: s100
+  name: S-100·해양디지털
+  keywords:
+  - S-100
+  - 해양정보 서비스
+  - 해양디지털 전략
+  question: 표준화된 해양정보를 어떻게 실제 서비스로 연결할 것인가
+  status: ongoing
+career:
+- start: '2020'
+  org: 한국해양수산개발원
+  org_en: Korea Maritime Institute (KMI)
+  role: 부연구위원
+  role_en: Associate Research Fellow
+  current: true
+- start: '2018'
+  end: '2020'
+  org: 명지대학교
+  org_en: Myongji University
+  role: 초빙교수 겸 수석연구원
+- start: '2017'
+  end: '2018'
+  org: 아주대학교
+  org_en: Ajou University
+  role: 전임연구원
+- start: '2011'
+  end: '2015'
+  org: Hasselt University
+  role: 박사과정 연구원
+education:
+- year: '2020'
+  degree: 박사
+  field: 교통학
+  field_en: Transportation Science
+  school: Hasselt University
+  country: 벨기에
+- year: '2007'
+  degree: 석사
+  field: 지리학
+  specialization: GIS
+  school: 경희대학교
+  school_en: Kyung Hee University
+  department: 지리학과
+  department_en: Department of Geography
+- year: '2005'
+  degree: 학사
+  field: 지리학
+  school: 경희대학교
+  school_en: Kyung Hee University
+  department: 지리학과
+  department_en: Department of Geography
+activities:
+- start: 2025-02
+  group: 학회
+  org: 대한지리학회
+  org_en: The Korean Geographical Society
+  role: 이사
+- start: 2026-03
+  group: 학회
+  org: 한국해양정보학회
+  org_en: The Hydrography and Oceanography Information Society of Korea
+  role: 이사
+- start: 2025-02
+  group: 편집위원
+  org: 한국해양수산개발원 영문학술지
+  org_en: KMI International Journal of Maritime Affairs and Fisheries
+  role: 편집위원
+- start: 2025-07
+  group: 편집위원
+  org: 한국해양환경·에너지학회 학술지
+  org_en: Journal of the Korean Society for Marine Environment & Energy
+  role: 편집위원
+- start: 2022-05
+  group: 국제
+  org: GEO Blue Planet 아시아사무국
+  org_en: GEO Blue Planet Asian Office
+  role: 사무국장
+  role_en: Head of Asian Office

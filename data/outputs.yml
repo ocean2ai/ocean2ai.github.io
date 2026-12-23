@@ -1,0 +1,17 @@
+# archive에서 자동으로 만든 파일. 직접 고치지 않는다.
+outputs:
+- id: 2026-paper-geoagi-review
+  title: '생성형 AI 기반 공간정보 기술(GeoAGI)의 진화: 문헌 고찰을 통한 추진 전략 도출'
+  authors:
+  - 조성진
+  - 김강민
+  - 황태건
+  - 강전영
+  year: 2026
+  type: paper
+  topics:
+  - marine-ai
+  venue: 대한지리학회지 61(1), 55–68
+  doi: 10.22776/kgs.2026.61.1.55
+  summary: 문헌 고찰로 GeoAI가 GeoAGI로 넘어가는 흐름을 정리했다. GeoAGI의 개념과 핵심 구성요소를 정의하고, 공간추론 정확도와 환각 등의 한계와 앞으로의 연구 방향을 제시했다.
+  featured: true

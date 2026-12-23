@@ -1,0 +1,21 @@
+# Quarto 빌드 결과
+/.quarto/
+/_site/
+**/*.quarto_ipynb
+
+# 비밀 정보
+.env
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 임시 파일
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini

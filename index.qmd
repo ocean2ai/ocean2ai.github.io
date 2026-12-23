@@ -1,0 +1,14 @@
+---
+pagetitle: "조성진 | 해양공간·AI 연구"
+body-classes: home
+repo-actions: false
+include-after-body:
+  text: |
+    <script src="sea-figure.js"></script>
+---
+
+{{< profile hero >}}
+
+{{< profile topics >}}
+
+{{< profile highlights >}}

@@ -1,0 +1,17 @@
+---
+title: "소개"
+subtitle: "About"
+repo-actions: false
+---
+
+{{< profile intro >}}
+
+{{< profile interests >}}
+
+{{< profile career >}}
+
+{{< profile education >}}
+
+{{< profile activities >}}
+
+{{< profile contact >}}

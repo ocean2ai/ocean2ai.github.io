@@ -1,0 +1,9 @@
+---
+title: "성과"
+repo-actions: false
+include-after-body:
+  text: |
+    <script src="outputs-filter.js"></script>
+---
+
+{{< profile outputs >}}

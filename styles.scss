@@ -1,0 +1,662 @@
+/*-- scss:defaults --*/
+$wide: 1180px;
+$narrow: 760px;
+$gutter: 1.25rem;
+
+$font-family-sans-serif: "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+$mono: "IBM Plex Mono", "Pretendard Variable", Pretendard, "Malgun Gothic", monospace;   // 한글은 Pretendard로 나온다
+
+// 바다 도면 색
+$sea-bg: #061826;
+$sea-panel: #0b2435;
+$sea-line: #1e4256;    // 장식용 선에만 쓴다
+$sea-text: #e6f1f5;
+$sea-muted: #9db4c0;
+$sea-accent: #4fd1c5;
+$sea-buoy: #ff8a3d;    // 주요 버튼과 현재 선택 표시에만 쓴다
+
+// 노트 본문의 밝은 색. Bootstrap 기본값을 여기에 맞춰 표, 코드, 인용이 그대로 읽히게 한다
+$post-bg: #f7fafb;
+$post-ink: #1b3242;
+$post-muted: #4d6473;
+$post-line: #cfdde3;
+$post-link: #0f6b66;
+
+$primary: $post-link;
+$body-bg: $post-bg;
+$body-color: $post-ink;
+$link-color: $post-link;
+$navbar-bg: $sea-bg;
+$navbar-fg: $sea-muted;
+$navbar-hl: $sea-text;
+$line-height-base: 1.75;
+$enable-transitions: false;
+$enable-shadows: false;
+
+/*-- scss:rules --*/
+body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+// 그림자와 움직임은 쓰지 않는다
+*, *::before, *::after {
+  box-shadow: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+:focus-visible { outline: 2px solid $sea-accent; outline-offset: 2px; }
+
+// 폭. 메뉴, 본문, 하단 정보의 좌우 끝선을 맞춘다
+@mixin frame {
+  width: 100%;
+  max-width: calc(#{$wide} + 2 * #{$gutter});
+  margin-inline: auto;
+  padding-inline: $gutter;
+}
+
+#quarto-header > nav.navbar { padding-inline: 0; }
+.navbar .navbar-container {
+  @include frame;
+
+  .navbar-brand-container { margin-inline: 0; padding: 0; }
+  .navbar-brand { margin-left: 0; padding-left: 0; }
+
+  // 좁은 화면에서는 제목을 왼쪽, 메뉴 단추를 오른쪽 끝에 둔다
+  @media (max-width: 991.98px) {
+    .navbar-brand-container { order: 0; }
+    .navbar-brand { margin-right: 0; font-size: 1.1rem; }
+    .navbar-toggler { margin: 0 0 0 auto; padding-right: 0; border: 0; }
+  }
+  @media (min-width: 992px) { .navbar-nav:last-child .nav-item:last-child .nav-link { padding-right: 0; } }
+}
+
+#quarto-content.page-columns {
+  @include frame;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 3rem;
+
+  > main.content {
+    display: block;
+    grid-column: 1;
+    width: 100%;
+
+    &:has(.h-hero) { margin-top: 0; padding-top: 0; }
+    > #title-block-header:empty { display: none; }
+  }
+}
+
+footer.footer .nav-footer {
+  @include frame;
+  min-height: 0;
+  display: block;
+  border: 0;
+  background: none;
+  color: $sea-muted;
+  font-size: .92rem;
+
+  .nav-footer-left, .nav-footer-center, .nav-footer-right { width: auto; min-height: 0; padding: 0; text-align: left; }
+  .nav-footer-left { font-size: 1em; }
+  .nav-footer-center, .nav-footer-right { display: none; }
+  // 노트 글의 'GitHub에서 수정' 링크만 가운데 칸에 들어온다. 칸의 빈 글자(&nbsp;)는 접는다
+  .nav-footer-center:has(.toc-actions) { display: block; font-size: 0; line-height: 0; }
+  .toc-actions, .toc-actions ul { display: block; margin: 0; padding: 0; list-style: none; text-align: left; }
+  .toc-actions { padding-top: .5rem; }
+  .toc-actions a { color: $sea-accent; font-size: .92rem; line-height: 1.7; text-decoration: underline; }
+  .toc-actions .bi { display: none; }
+  a { color: $sea-accent; }
+}
+footer.footer { margin-top: 5rem; padding: 1.25rem 0; border-top: 1px solid $sea-line; background: $sea-panel; }
+.f-info { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+
+// 상단 메뉴. 모든 페이지에서 같다
+.navbar {
+  border-bottom: 1px solid $sea-line;
+  background: $sea-bg;
+
+  .navbar-brand, .navbar-title { color: $sea-text; font-weight: 700; }
+  .nav-link { color: $sea-muted; }
+  .nav-link:hover, .nav-link.active { color: $sea-text; }
+  .nav-link.active { font-weight: 700; }
+  .nav-link.active .menu-text { padding-bottom: .3rem; border-bottom: 2px solid $sea-buoy; }
+  .navbar-toggler { color: $sea-text; }
+  .navbar-toggler-icon { filter: invert(1) grayscale(1) brightness(2); }
+}
+// 노트 글을 읽는 동안에는 노트 메뉴를 표시한다
+body.post .navbar .nav-link[href$="notes.html"] {
+  color: $sea-text;
+  font-weight: 700;
+
+  .menu-text { padding-bottom: .3rem; border-bottom: 2px solid $sea-buoy; }
+}
+#quarto-skip-link { background: $sea-bg; color: $sea-accent; }
+
+h1, h2, h3 { font-weight: 700; }
+
+// 어두운 해도 화면. 노트 본문만 빼고 모든 페이지에 쓴다
+body:not(.post) {
+  background: $sea-bg;
+  color: $sea-text;
+  color-scheme: dark;
+  background-image: linear-gradient(rgba($sea-line, .32) 1px, transparent 1px), linear-gradient(90deg, rgba($sea-line, .32) 1px, transparent 1px);
+  background-size: 56px 56px;
+
+  h1, h2, h3 { color: $sea-text; opacity: 1; }
+  p { margin: 0; }
+  main a { color: $sea-accent; }
+
+  #title-block-header {
+    margin: 0;
+    padding: 3.5rem 0 3rem;
+
+    .title { margin: 0; font-size: clamp(2.35rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.2; }
+    .subtitle { margin: .4rem 0 0; color: $sea-muted; font-family: $mono; font-size: 1rem; }
+    .quarto-title-meta { display: none; }
+  }
+}
+
+.h-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  padding: 2.25rem 0 3.5rem;
+
+  @media (min-width: 992px) {
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    gap: 3rem;
+    align-items: center;
+    padding: 3.5rem 0 5rem;
+  }
+
+  .h-kicker { color: $sea-accent; font-family: $mono; font-size: .92rem; font-weight: 600; }
+  .h-title {
+    margin-top: 1rem;
+    font-size: clamp(2.35rem, 10.5vw, 3.75rem);
+    font-weight: 800;
+    letter-spacing: -.035em;
+    line-height: 1.16;
+
+    > span { display: block; }
+    em { color: $sea-accent; font-style: normal; }
+
+    @media (min-width: 992px) { font-size: clamp(3.1rem, 5vw, 3.9rem); }
+  }
+  .h-detail { max-width: 34rem; margin-top: 1.5rem; color: $sea-muted; font-size: 1.1rem; }
+  .h-person {
+    margin: 2rem 0 0;
+    border-top: 1px solid $sea-muted;
+
+    > div { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); padding: .75rem 0; border-bottom: 1px solid $sea-line; }
+    dt { color: $sea-muted; font-size: .9rem; font-weight: 400; line-height: 1.75rem; }
+    dd { margin: 0; font-weight: 600; }
+    .h-en { display: block; color: $sea-muted; font-size: .85rem; font-weight: 400; line-height: 1.5; }
+  }
+  .h-buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+}
+body:not(.post) main a.h-btn {
+  padding: .7rem 1.5rem;
+  border: 1px solid $sea-muted;
+  color: $sea-text;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover { border-color: $sea-accent; color: $sea-accent; }
+  &.h-btn-main { border-color: $sea-buoy; background: $sea-buoy; color: $sea-bg; font-weight: 700; }
+  &.h-btn-main:hover { border-color: $sea-text; color: $sea-bg; }
+}
+
+// 도면
+.h-figure {
+  min-width: 0;
+  margin: 0;
+
+  figcaption { margin-top: .6rem; color: $sea-muted; font-size: .85rem; }
+}
+.h-sheet { border: 1px solid $sea-line; background: $sea-panel; }
+.h-fig-head {
+  padding: .55rem .9rem;
+  border-bottom: 1px solid $sea-line;
+  color: $sea-muted;
+  font-family: $mono;
+  font-size: .8rem;
+  letter-spacing: .04em;
+
+  b { color: $sea-text; font-weight: 600; }
+}
+// <use>로 반복하는 기호에는 상위 선택자가 닿지 않아 따로 둔다
+.s-turbine { stroke: $sea-text; stroke-width: 1.5; }
+.s-solid { fill: $sea-text; }
+.s-boat { fill: $sea-panel; stroke: $sea-accent; stroke-width: 1.5; }
+.s-ship { fill: $sea-panel; stroke: $sea-text; stroke-width: 1.5; }
+.fig-sea {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  .s-land { fill: #17384a; stroke: $sea-muted; stroke-width: 1.4; }
+  .s-inland { stroke: rgba($sea-muted, .22); }
+  .s-pier { stroke: $sea-text; stroke-width: 1.6; }
+  .s-depth path { stroke: #2a5a73; }
+  .s-hatch { stroke: rgba($sea-accent, .3); }
+  .s-dot { fill: rgba($sea-accent, .6); }
+  .s-zone { stroke: rgba($sea-accent, .75); stroke-dasharray: 5 4; }
+  .s-zone-port { fill: rgba($sea-muted, .12); stroke: rgba($sea-muted, .75); }
+  .s-zone-energy { fill: rgba($sea-accent, .13); }
+  .s-lane { stroke: $sea-text; stroke-dasharray: 9 6; opacity: .75; }
+  .s-lane-glow { stroke: rgba($sea-accent, .1); stroke-width: 16; }
+  .s-north path, .s-scale path:not(.s-solid), .s-corner { stroke: $sea-muted; stroke-width: 1.2; }
+
+  // 글자 둘레를 배경색으로 둘러 선과 겹쳐도 읽히게 한다
+  text { fill: $sea-text; stroke: $sea-panel; stroke-width: 5px; paint-order: stroke; text-anchor: middle; font-size: 14px; }
+  .s-label { font-weight: 600; }
+  .s-note text, .s-num text { fill: $sea-muted; font-size: 12.5px; }
+  .s-num text, .s-north text, .s-scale text { font-family: $mono; font-size: 12px; }
+
+  // 도면이 작아지면 글자를 키우고 수를 줄인다
+  @media (min-width: 992px) and (max-width: 1199.98px) {
+    text { font-size: 16px; }
+    .s-note text, .s-num text, .s-north text, .s-scale text { font-size: 15px; }
+  }
+  @media (max-width: 575.98px) {
+    text { font-size: 23px; }
+    .s-north text, .s-scale text { font-size: 21px; }
+    .s-minor { display: none; }
+  }
+}
+
+// 도면 장면. 움직이는 부분은 Canvas가 그리므로 정지 도면의 같은 부분을 감춘다
+.h-stage {
+  position: relative;
+
+  canvas:not([hidden]) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  &.is-live {
+    #sea-zones, #sea-lane, #sea-turbines, #sea-vessels, .s-label, .s-note { visibility: hidden; }
+    &[data-scene="marine-ai"] .s-num { visibility: hidden; }
+    &[data-scene="s100"] .fig-sea > :not(.s-corner) { visibility: hidden; }
+  }
+}
+.h-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 .75rem;
+  margin-top: .9rem;
+
+  @media (min-width: 576px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  button {
+    padding: .6rem 0;
+    border: 0;
+    border-top: 2px solid $sea-line;
+    background: none;
+    color: $sea-muted;
+    font-size: .85rem;
+    line-height: 1.45;
+    text-align: left;
+
+    .h-num { display: block; color: inherit; font-size: .8rem; }
+    &:hover { color: $sea-text; }
+    &[aria-selected="true"] { border-top-color: $sea-buoy; color: $sea-text; font-weight: 600; }
+  }
+}
+.h-note-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.2rem; }
+.h-note { font-size: .95rem; line-height: 1.55; }
+.h-pause:not([hidden]) {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid $sea-muted;
+  background: none;
+  color: $sea-text;
+
+  &:hover { border-color: $sea-accent; color: $sea-accent; }
+  svg { width: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; }
+  .i-play, &.is-paused .i-pause { display: none; }
+  &.is-paused .i-play { display: inline; fill: currentColor; }
+}
+
+// 번호가 붙는 섹션. 홈과 소개에서 쓴다
+.h-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  padding: 3rem 0;
+  border-top: 1px solid $sea-line;
+
+  @media (min-width: 992px) { grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; padding: 4rem 0; }
+
+  .h-label { color: $sea-muted; font-size: .95rem; line-height: 2.4rem; }
+  h2 { margin: 0 0 1.75rem; padding: 0; border: 0; font-size: clamp(1.55rem, 4vw, 2.1rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.3; }
+}
+.h-num { color: $sea-accent; font-family: $mono; font-weight: 600; }
+.h-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+
+  @media (min-width: 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.h-card {
+  position: relative;
+  padding: 1.4rem;
+  border: 1px solid $sea-line;
+  background: $sea-panel;
+
+  .h-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; }
+  .h-card-title { margin: 0; font-size: 1rem; opacity: 1; }
+  .h-card-title a { color: $sea-accent; font-weight: 600; text-decoration: none; }
+  .h-card-title a::after { position: absolute; inset: 0; content: ""; }   // 누르는 범위를 카드 전체로
+  .h-card-title a:focus-visible { outline: 0; }
+  .h-question { margin-top: .5rem; font-size: 1.15rem; font-weight: 600; line-height: 1.55; }
+  &:hover { border-color: $sea-accent; }
+  &:has(a:focus-visible) { border-color: $sea-accent; outline: 1px solid $sea-accent; }
+}
+.h-icon {
+  width: 1.9rem;
+  height: 1.9rem;
+  fill: none;
+  stroke: $sea-muted;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.h-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li { padding: .1rem .55rem; border: 1px solid $sea-line; color: $sea-muted; font-size: .85rem; }
+}
+.h-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid $sea-line;
+  list-style: none;
+
+  li { padding: 1rem 0; border-bottom: 1px solid $sea-line; }
+  .h-item, body:not(.post) main & a.h-item { display: block; color: $sea-text; font-size: 1.1rem; font-weight: 600; line-height: 1.55; text-decoration: none; }
+  body:not(.post) main & a.h-item:hover { color: $sea-accent; text-decoration: underline; }
+  .h-meta { color: $sea-muted; font-family: $mono; font-size: .85rem; }
+}
+
+// 소개
+.p-lead { max-width: 46rem; font-size: 1.25rem; line-height: 1.75; }
+.p-lead-en { max-width: 46rem; padding: 1rem 0 3.5rem; color: $sea-muted; }
+.p-en { color: $sea-muted; font-size: .9rem; }
+body:not(.post) .p-lead-en { margin: 0; }
+
+.p-interests {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+
+  @media (min-width: 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  > div { padding: 1.25rem; border: 1px solid $sea-line; background: $sea-panel; }
+  h3 { margin: 0; font-size: 1.1rem; }
+}
+
+.p-group { margin: 2.25rem 0 1rem; font-size: 1rem; color: $sea-muted !important; }
+h2 + .p-group { margin-top: 0; }
+
+// 세로 연표. 지금 하는 일은 점을 채운다
+.p-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li { position: relative; padding: 0 0 1.75rem 1.75rem; }
+  li::before { position: absolute; top: .55rem; left: 0; width: 11px; height: 11px; border: 2px solid $sea-muted; border-radius: 50%; background: $sea-bg; content: ""; z-index: 1; }
+  li::after { position: absolute; top: .9rem; bottom: -.55rem; left: 5px; width: 1px; background: $sea-line; content: ""; }
+  li:last-child { padding-bottom: 0; }
+  li:last-child::after { display: none; }
+  li.is-now::before { border-color: $sea-accent; background: $sea-accent; }
+  .p-when { display: block; color: $sea-muted; font-family: $mono; font-size: .92rem; line-height: 1.75rem; }
+  li.is-now .p-when { color: $sea-accent; }
+  .p-main { font-size: 1.1rem; font-weight: 600; }
+
+  @media (min-width: 768px) {
+    li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); }
+  }
+}
+
+// 키워드와 주제 이름
+.p-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .9rem;
+  margin: .6rem 0 0;
+  padding: 0;
+  color: $sea-muted;
+  font-size: .92rem;
+  list-style: none;
+}
+
+// 연구. 주제마다 한 줄
+.r-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 2.75rem 0;
+  border-top: 1px solid $sea-line;
+  scroll-margin-top: 4rem;   // 고정된 메뉴에 가리지 않게
+
+  @media (min-width: 992px) { grid-template-columns: 16rem minmax(0, 1fr); gap: 2.5rem; padding: 3.5rem 0; }
+
+  .h-num { display: block; font-size: 1.1rem; }
+  h2 { margin: .35rem 0 0 !important; padding: 0; border: 0; font-size: 1.15rem; line-height: 1.5; }
+}
+.r-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .9rem;
+  padding: .1rem .65rem;
+  border: 1px solid $sea-muted;
+  color: $sea-muted;
+  font-size: .85rem;
+
+  &::before { width: 8px; height: 8px; border: 1.5px solid currentColor; border-radius: 50%; content: ""; }
+  &.r-ongoing { border-color: $sea-accent; color: $sea-accent; }
+  &.r-ongoing::before { background: currentColor; }
+}
+.r-question { max-width: 44rem; font-size: clamp(1.4rem, 3.4vw, 1.9rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.45; }
+.r-label { margin: 2rem 0 .5rem; font-size: .9rem; font-weight: 500; color: $sea-muted !important; }
+.r-works {
+  margin: 0 0 1rem;
+  padding: 0;
+  border-bottom: 1px solid $sea-line;
+  list-style: none;
+
+  li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: .5rem; align-items: baseline; padding: .65rem 0; border-top: 1px solid $sea-line; }
+  .r-year { color: $sea-accent; font-family: $mono; font-size: .92rem; }
+  .r-meta { color: $sea-muted; font-size: .88rem; }
+}
+
+// 성과
+.o-filter:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem .75rem;
+  margin-bottom: 2.5rem;
+  padding: 1.25rem;
+  border: 1px solid $sea-line;
+  background: $sea-panel;
+
+  @media (min-width: 768px) { grid-template-columns: 1fr 1fr 1.6fr 2fr; }
+
+  .form-select, .form-control {
+    border: 1px solid #5f7f90;
+    border-radius: 0;
+    background-color: $sea-bg;
+    color: $sea-text;
+
+    &:focus { border-color: $sea-accent; }
+    &::placeholder { color: $sea-muted; opacity: 1; }
+  }
+  .form-select { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%239db4c0' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e"); }
+  button {
+    padding: .35rem 1rem;
+    border: 1px solid $sea-muted;
+    border-radius: 0;
+    background: none;
+    color: $sea-text;
+    font-size: .9rem;
+
+    &:hover { border-color: $sea-accent; color: $sea-accent; }
+  }
+}
+.o-field {
+  min-width: 0;
+
+  span { display: block; margin-bottom: .25rem; color: $sea-muted; font-size: .85rem; }
+
+  @media (max-width: 767.98px) { &:nth-of-type(n+3) { grid-column: 1 / -1; } }
+}
+.o-status { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; }
+.o-list { margin: 0; padding: 0; list-style: none; }
+.o-item:not([hidden]) {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .5rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid $sea-line;
+
+  @media (min-width: 768px) { grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; }
+}
+.o-year { color: $sea-text; font-family: $mono; font-size: 1.75rem; font-weight: 600; line-height: 1.3; }
+// 같은 해는 한 번만 보인다. 화면 낭독기는 항목마다 연도를 읽는다
+.o-item.is-repeat {
+  .o-year { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (min-width: 768px) { padding-top: 0; border-top: 0; .o-body { padding-top: 1.75rem; border-top: 1px solid $sea-line; } }
+}
+.o-body {
+  p { margin: .15rem 0 0; }
+  .o-type { color: $sea-accent; font-size: .88rem; font-weight: 600; }
+  .o-title { margin: .2rem 0 .35rem !important; padding: 0; border: 0; font-size: 1.25rem; line-height: 1.5; }
+  .o-authors, .o-venue { color: $sea-muted; font-size: .95rem; }
+  .o-summary { margin-top: .5rem; }
+  .p-tags { gap: .4rem; margin-top: .9rem; }
+  .p-tags li { padding: .1rem .55rem; border: 1px solid $sea-line; font-size: .85rem; }
+  .o-doi { display: inline-block; margin-top: .6rem; font-family: $mono; font-size: .88rem; }
+}
+.o-empty { padding: 3rem 0; border-top: 1px solid $sea-line; color: $sea-muted; text-align: center; }
+
+// 노트 목록. 분류는 제목과 글 목록 사이에 둔다. Quarto는 좁은 화면에서 분류를 숨기므로 다시 보이게 한다
+#quarto-content.page-columns:has(.quarto-listing) {
+  grid-template-rows: none;   // Quarto는 첫 줄을 화면 높이만큼 늘린다
+  align-content: start;
+
+  > main.content { display: contents; }
+  #title-block-header { grid-row: 1; padding: 5.25rem 0 2rem; }   // 다른 페이지와 제목 높이를 맞춘다
+  > #quarto-margin-sidebar {
+    display: block !important;
+    position: static;
+    grid-row: 2;
+    grid-column: 1 !important;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    overflow: visible;
+  }
+  .quarto-listing { grid-row: 3; width: 100%; padding: 0; }
+  .list { padding: 0; }
+}
+.quarto-listing-category-title { display: none; }
+.quarto-listing-category {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+
+  .category {
+    margin: 0;
+    padding: .35rem .9rem;
+    border: 1px solid $sea-line;
+    color: $sea-muted;
+    font-size: .92rem;
+    line-height: 1.6;
+    cursor: pointer;
+
+    &:hover { border-color: $sea-accent; color: $sea-text; }
+    &.active, &[aria-pressed="true"] { border-color: $sea-buoy; color: $sea-text; font-weight: 600; }
+  }
+  .quarto-category-count { color: $sea-muted; font-family: $mono; font-size: .85em; }
+}
+.quarto-listing-default .quarto-post {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .25rem;
+  margin: 0;
+  padding: 1.75rem 0;
+  border: 0;
+  border-top: 1px solid $sea-line;
+
+  @media (min-width: 768px) { grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; }
+
+  .metadata, .body { grid-column: auto; width: auto; margin: 0; padding: 0; }
+  .metadata { order: -1; }
+  .metadata a { text-decoration: none; }
+  .listing-date { color: $sea-muted; font-family: $mono; font-size: .95rem; line-height: 2rem; }
+  .listing-title { margin: 0 !important; font-size: 1.25rem; line-height: 1.6; opacity: 1; }
+  .listing-description { margin-top: .35rem; }
+  .listing-categories { display: flex; gap: .4rem; margin-top: .4rem; }
+  .listing-categories .listing-category { padding: .05rem .5rem; border: 1px solid $sea-line; border-radius: 0; color: $sea-muted; font-size: .85rem; line-height: 1.6; }
+}
+body:not(.post) main .quarto-post {
+  .listing-title a, .listing-description a { color: $sea-text; text-decoration: none; }
+  .listing-title a { font-weight: 700; }
+  .listing-title a:hover { color: $sea-accent; text-decoration: underline; }
+}
+
+// 노트 본문. 오래 읽기 편하게 밝은 바탕을 쓴다
+body.post {
+  main.content {
+    max-width: $narrow;
+    margin-inline: auto;
+    padding-top: 2.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.85;
+  }
+  main :focus-visible { outline-color: $post-link; }
+
+  #title-block-header {
+    margin-bottom: 2.75rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid $post-line;
+
+    .title { margin: 0; font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.35; }
+    .quarto-categories { margin-top: .9rem; }
+    .quarto-category { padding: .05rem .6rem; border: 1px solid $post-link; border-radius: 0; color: $post-link; font-size: .88rem; opacity: 1; }
+    .description { margin-top: 1rem; color: $post-muted; font-size: 1.1rem; }
+    .quarto-title-meta { margin-top: 1rem; }
+    .quarto-title-meta-heading { display: none; }
+    .date { margin: 0; color: $post-muted; font-family: $mono; font-size: .95rem; }
+  }
+  main h2 { margin: 3rem 0 1rem; padding: 0; border: 0; font-size: 1.55rem; line-height: 1.45; }
+  main h3 { margin: 2.25rem 0 .75rem; font-size: 1.2rem; opacity: 1; }
+  main p { margin-bottom: 1.25rem; }
+  main li { margin-bottom: .4rem; }
+  main li > p { margin-bottom: .4rem; }
+
+  blockquote { margin: 1.75rem 0; padding: .25rem 0 .25rem 1.25rem; border-left: 3px solid $post-link; color: $post-muted; font-size: 1em; p:last-child { margin: 0; } }
+  table { font-size: .97rem; line-height: 1.65; }
+  th { border-bottom-color: $post-ink !important; }
+  :not(pre) > code { padding: .1em .35em; border-radius: 0; background: #e6eff2; color: $post-ink; font-family: $mono; font-size: .92em; }
+  div.sourceCode, pre { border: 1px solid $post-line; border-radius: 0; background: #eef4f6; }
+  div.sourceCode pre { border: 0; }
+  pre, pre code { font-family: $mono; font-size: .92rem; line-height: 1.7; }
+  figcaption, .figure-caption, caption { color: $post-muted; font-size: .92rem; }
+  .footnotes { margin-top: 3.5rem; color: $post-muted; font-size: .95rem; }
+}

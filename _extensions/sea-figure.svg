@@ -1,0 +1,59 @@
+<svg class="fig-sea" viewBox="0 0 640 560" role="img" aria-labelledby="sea-title sea-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="sea-title">가상 해역의 해양공간 도면</title>
+<desc id="sea-desc">왼쪽에 해안선이 있고 오른쪽으로 갈수록 깊어지는 가상의 바다. 어업활동보호, 에너지개발, 환경·생태계관리, 항만·항행, 해양관광 구역이 나뉘어 있다. 항구에서 먼바다로 항로가 이어지고, 에너지개발 구역에는 풍력 발전기 9기, 바다에는 어선 5척과 상선 2척이 있다.</desc>
+<defs>
+<pattern id="sea-p-fish" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V10" class="s-hatch"/></pattern>
+<pattern id="sea-p-eco" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" class="s-dot"/></pattern>
+<pattern id="sea-p-tour" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0H9" class="s-hatch"/></pattern>
+<radialGradient id="sea-glow"><stop offset="0" stop-color="#4FD1C5" stop-opacity=".32"/><stop offset="1" stop-color="#4FD1C5" stop-opacity="0"/></radialGradient>
+<g id="sea-turbine"><circle r="15" fill="url(#sea-glow)"/><path d="M0 0V13M0 0V-9M0 0L7.8 4.5M0 0L-7.8 4.5" class="s-turbine"/><circle r="1.8" class="s-solid"/></g>
+<path id="sea-boat" d="M-7 0H7L4 5H-4ZM-1 0V-7L5 -1" class="s-boat"/>
+<path id="sea-ship" d="M-15 -4H9L16 0L9 4H-15ZM-11 -4V4M-5 -4V4M1 -4V4" class="s-ship"/>
+</defs>
+<g id="sea-depth" class="s-depth">
+<path d="M214 0C198 44 232 74 216 118C204 150 172 160 178 192C184 222 220 222 214 258C208 292 164 296 160 328C156 362 194 376 188 416C182 452 142 466 146 504C148 528 158 542 154 560"/>
+<path d="M278 0C262 60 296 96 276 142C262 176 240 186 244 214C250 246 274 250 268 284C262 318 222 326 220 356C218 388 246 404 240 440C234 476 204 490 208 524L210 560"/>
+<path d="M366 0C350 70 384 120 360 176C342 216 336 236 342 270C348 306 318 340 310 376C302 420 318 450 306 490C300 516 296 540 298 560"/>
+<path d="M476 0C456 80 492 140 466 206C446 256 452 290 446 330C438 384 410 420 406 466C404 504 414 530 410 560"/>
+<path d="M590 0C572 90 600 160 580 230C562 300 566 350 552 410C542 460 524 500 528 560"/>
+</g>
+<g id="sea-zones">
+<path id="sea-z-tour" class="s-zone" fill="url(#sea-p-tour)" d="M150 84L250 76L254 186L122 194Z"/>
+<path id="sea-z-fish" class="s-zone" fill="url(#sea-p-fish)" d="M292 62L520 48L540 172L300 186Z"/>
+<path id="sea-z-port" class="s-zone s-zone-port" d="M160 216L330 208L340 276L160 284Z"/>
+<path id="sea-z-eco" class="s-zone" fill="url(#sea-p-eco)" d="M160 366L312 352L324 484L172 500Z"/>
+<path id="sea-z-energy" class="s-zone s-zone-energy" d="M376 346L580 372L564 500L364 488Z"/>
+</g>
+<path id="sea-land" class="s-land" d="M168 0C150 40 190 70 172 110C158 142 120 150 128 186C134 214 176 214 170 250C164 284 118 286 112 322C106 360 150 372 142 412C134 450 92 462 96 500C98 526 112 540 108 560L-2 560L-2 -2L168 -2Z"/>
+<path class="s-land" d="M226 408C240 396 264 402 266 418C268 434 250 440 238 436C224 432 216 418 226 408Z"/>
+<path class="s-land" d="M284 446C292 440 302 446 300 454C296 462 282 458 284 446Z"/>
+<path class="s-inland" d="M130 0C116 44 150 76 134 112C120 142 84 152 92 190C98 220 134 224 130 250C124 280 80 288 74 324C68 364 110 376 104 410C96 444 56 462 60 502C62 528 72 540 70 560M82 0C72 50 100 80 86 116C74 146 46 160 52 194C58 226 88 232 84 256C78 284 42 296 36 330C32 368 66 380 60 412C52 444 22 466 26 506L30 560"/>
+<path class="s-pier" d="M168 244H184V236M168 258H184V266"/>
+<g id="sea-lane">
+<path class="s-lane-glow" d="M184 251C260 246 330 236 400 262S560 330 640 318"/>
+<path class="s-lane" d="M184 243C260 238 332 227 403 253S562 321 640 309M184 259C260 254 328 245 397 271S558 339 640 327"/>
+</g>
+<g id="sea-turbines">
+<use href="#sea-turbine" x="414" y="408"/><use href="#sea-turbine" x="470" y="414"/><use href="#sea-turbine" x="526" y="420"/>
+<use href="#sea-turbine" x="410" y="438"/><use href="#sea-turbine" x="466" y="444"/><use href="#sea-turbine" x="522" y="450"/>
+<use href="#sea-turbine" x="406" y="468"/><use href="#sea-turbine" x="462" y="474"/><use href="#sea-turbine" x="518" y="480"/>
+</g>
+<g id="sea-vessels">
+<use href="#sea-boat" x="334" y="92"/><use href="#sea-boat" x="392" y="156"/><use href="#sea-boat" x="456" y="84"/><use href="#sea-boat" x="502" y="146"/><use href="#sea-boat" x="222" y="322"/>
+<use href="#sea-ship" transform="translate(296 247) rotate(-2)"/><use href="#sea-ship" transform="translate(500 304) rotate(20)"/>
+</g>
+<g class="s-label">
+<text x="202" y="136">해양관광</text>
+<text x="418" y="124">어업활동보호</text>
+<text x="222" y="232" class="s-minor">항만·항행</text>
+<text x="240" y="384" class="s-minor">환경·생태계관리</text>
+<text x="474" y="386">에너지개발</text>
+</g>
+<g class="s-note s-minor">
+<text x="392" y="234">항로</text><text x="524" y="290">상선</text><text x="246" y="326">어선</text>
+</g>
+<g class="s-num s-minor"><text x="196" y="540">10</text><text x="284" y="540">20</text><text x="396" y="540">50</text><text x="352" y="30">20</text><text x="462" y="30">50</text><text x="576" y="30">100</text></g>
+<g class="s-north" transform="translate(600 92)"><path d="M0 20V-18M-7 -6L0 -20L7 -6"/><text x="0" y="-27">N</text></g>
+<g class="s-scale" transform="translate(468 532)"><path d="M0 0H120M0 -5V5M60 -5V5M120 -5V5"/><path class="s-solid" d="M0 -2H60V2H0Z"/><text x="0" y="-10">0</text><text x="60" y="-10">5</text><text x="120" y="-10">10 km</text></g>
+<path class="s-corner" d="M12 30V12H30M610 12H628V30M628 530V548H610M30 548H12V530"/>
+</svg>

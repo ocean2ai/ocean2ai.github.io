@@ -1,0 +1,51 @@
+project:
+  type: website
+  # 공개 차단 검사. 실패하면 빌드가 중단된다. 지우지 않는다.
+  pre-render:
+    - scripts/pre_render.py
+  post-render:
+    - scripts/check_public.py
+  # CLAUDE.md 같은 안내 파일이 페이지로 만들어지지 않게 대상을 정해 둔다
+  render:
+    - "*.qmd"
+    - "notes/*.qmd"
+  resources:
+    - outputs-filter.js
+    - sea-figure.js
+    - fonts/**
+
+lang: ko
+
+website:
+  title: "조성진 | 해양공간·AI 연구"
+  site-url: https://ocean2ai.github.io/
+  repo-url: https://github.com/ocean2ai/ocean2ai.github.io
+  repo-branch: main
+  repo-actions: [edit]   # 노트 글에만 보인다. 나머지 페이지는 머리말에서 끈다
+  search: false
+  navbar:
+    pinned: true   # 스크롤할 때 메뉴가 움직이지 않게 한다
+    # 내용이 없는 메뉴는 여기서 뺀다.
+    right:
+      - text: "홈"
+        href: index.qmd
+      - text: "소개"
+        href: about.qmd
+      - text: "연구"
+        href: research.qmd
+      - text: "성과"
+        href: outputs.qmd
+      - text: "노트"
+        href: notes.qmd
+  page-footer:
+    left: "{{< profile footer >}}"
+
+shortcodes:
+  - _extensions/profile.lua
+
+format:
+  html:
+    theme: [default, styles.scss]
+    toc: false
+    html-math-method: mathml   # 수식용 스크립트를 외부 서버에서 불러오지 않는다
+    css: fonts/fonts.css   # 글꼴은 site 안의 파일만 쓴다
