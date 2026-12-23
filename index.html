@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>조성진 | 해양공간·AI 연구</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-12d6c9258818c9dcb2563a16467f1b89.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "일치 없음",
+    "search-matching-documents-text": "일치된 문서",
+    "search-copy-link-title": "검색 링크 복사",
+    "search-hide-matches-text": "추가 검색 결과 숨기기",
+    "search-more-match-text": "추가 검색결과",
+    "search-more-matches-text": "추가 검색결과",
+    "search-clear-button-title": "제거",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "취소",
+    "search-submit-button-title": "검색",
+    "search-label": "검색"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="fonts/fonts.css">
+</head>
+
+<body class="nav-fixed home fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="웹사이트">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">조성진 | 해양공간·AI 연구</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="탐색 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">홈</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">소개</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./research.html"> 
+<span class="menu-text">연구</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./outputs.html"> 
+<span class="menu-text">성과</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./notes.html"> 
+<span class="menu-text">노트</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<div class="h-hero"><div class="h-text"><p class="h-kicker">해양공간·AI 연구</p><div class="h-title" role="heading" aria-level="1"><span>바다를 누가,</span> <span>어디서, <em>어떻게</em></span> <span>쓸 것인가</span></div><p class="h-detail">해양공간계획에 공간정보와 AI를 접목해, 더 나은 정책 판단을 돕는 방법을 찾고 있습니다.</p><dl class="h-person"><div><dt>이름</dt><dd>조성진<span class="h-en" lang="en">Dr. Cho Sung-Jin</span></dd></div><div><dt>소속</dt><dd>한국해양수산개발원(KMI) 해양정책연구실&nbsp;·&nbsp;부연구위원<span class="h-en" lang="en">Associate Research Fellow, Marine Policy Research Division, Korea Maritime Institute (KMI)</span></dd></div></dl><p class="h-buttons"><a class="h-btn h-btn-main" href="outputs.html">연구 성과 보기</a><a class="h-btn" href="about.html">소개</a></p></div><figure class="h-figure figure"><div class="h-sheet"><p class="h-fig-head" lang="en">FIG. 01 · <b>MARINE SPACE</b></p><div class="h-stage" id="sea-stage"><svg class="fig-sea" viewbox="0 0 640 560" role="img" aria-labelledby="sea-title sea-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="sea-title">가상 해역의 해양공간 도면</title>
+<desc id="sea-desc">왼쪽에 해안선이 있고 오른쪽으로 갈수록 깊어지는 가상의 바다. 어업활동보호, 에너지개발, 환경·생태계관리, 항만·항행, 해양관광 구역이 나뉘어 있다. 항구에서 먼바다로 항로가 이어지고, 에너지개발 구역에는 풍력 발전기 9기, 바다에는 어선 5척과 상선 2척이 있다.</desc>
+<defs>
+<pattern id="sea-p-fish" width="10" height="10" patternunits="userSpaceOnUse" patterntransform="rotate(45)"><path d="M0 0V10" class="s-hatch"></path></pattern>
+<pattern id="sea-p-eco" width="10" height="10" patternunits="userSpaceOnUse"><circle cx="5" cy="5" r="1" class="s-dot"></circle></pattern>
+<pattern id="sea-p-tour" width="9" height="9" patternunits="userSpaceOnUse"><path d="M0 0H9" class="s-hatch"></path></pattern>
+<radialgradient id="sea-glow"><stop offset="0" stop-color="#4FD1C5" stop-opacity=".32"></stop><stop offset="1" stop-color="#4FD1C5" stop-opacity="0"></stop></radialgradient>
+<g id="sea-turbine"><circle r="15" fill="url(#sea-glow)"></circle><path d="M0 0V13M0 0V-9M0 0L7.8 4.5M0 0L-7.8 4.5" class="s-turbine"></path><circle r="1.8" class="s-solid"></circle></g>
+<path id="sea-boat" d="M-7 0H7L4 5H-4ZM-1 0V-7L5 -1" class="s-boat"></path>
+<path id="sea-ship" d="M-15 -4H9L16 0L9 4H-15ZM-11 -4V4M-5 -4V4M1 -4V4" class="s-ship"></path>
+</defs>
+<g id="sea-depth" class="s-depth">
+<path d="M214 0C198 44 232 74 216 118C204 150 172 160 178 192C184 222 220 222 214 258C208 292 164 296 160 328C156 362 194 376 188 416C182 452 142 466 146 504C148 528 158 542 154 560"></path>
+<path d="M278 0C262 60 296 96 276 142C262 176 240 186 244 214C250 246 274 250 268 284C262 318 222 326 220 356C218 388 246 404 240 440C234 476 204 490 208 524L210 560"></path>
+<path d="M366 0C350 70 384 120 360 176C342 216 336 236 342 270C348 306 318 340 310 376C302 420 318 450 306 490C300 516 296 540 298 560"></path>
+<path d="M476 0C456 80 492 140 466 206C446 256 452 290 446 330C438 384 410 420 406 466C404 504 414 530 410 560"></path>
+<path d="M590 0C572 90 600 160 580 230C562 300 566 350 552 410C542 460 524 500 528 560"></path>
+</g>
+<g id="sea-zones">
+<path id="sea-z-tour" class="s-zone" fill="url(#sea-p-tour)" d="M150 84L250 76L254 186L122 194Z"></path>
+<path id="sea-z-fish" class="s-zone" fill="url(#sea-p-fish)" d="M292 62L520 48L540 172L300 186Z"></path>
+<path id="sea-z-port" class="s-zone s-zone-port" d="M160 216L330 208L340 276L160 284Z"></path>
+<path id="sea-z-eco" class="s-zone" fill="url(#sea-p-eco)" d="M160 366L312 352L324 484L172 500Z"></path>
+<path id="sea-z-energy" class="s-zone s-zone-energy" d="M376 346L580 372L564 500L364 488Z"></path>
+</g>
+<path id="sea-land" class="s-land" d="M168 0C150 40 190 70 172 110C158 142 120 150 128 186C134 214 176 214 170 250C164 284 118 286 112 322C106 360 150 372 142 412C134 450 92 462 96 500C98 526 112 540 108 560L-2 560L-2 -2L168 -2Z"></path>
+<path class="s-land" d="M226 408C240 396 264 402 266 418C268 434 250 440 238 436C224 432 216 418 226 408Z"></path>
+<path class="s-land" d="M284 446C292 440 302 446 300 454C296 462 282 458 284 446Z"></path>
+<path class="s-inland" d="M130 0C116 44 150 76 134 112C120 142 84 152 92 190C98 220 134 224 130 250C124 280 80 288 74 324C68 364 110 376 104 410C96 444 56 462 60 502C62 528 72 540 70 560M82 0C72 50 100 80 86 116C74 146 46 160 52 194C58 226 88 232 84 256C78 284 42 296 36 330C32 368 66 380 60 412C52 444 22 466 26 506L30 560"></path>
+<path class="s-pier" d="M168 244H184V236M168 258H184V266"></path>
+<g id="sea-lane">
+<path class="s-lane-glow" d="M184 251C260 246 330 236 400 262S560 330 640 318"></path>
+<path class="s-lane" d="M184 243C260 238 332 227 403 253S562 321 640 309M184 259C260 254 328 245 397 271S558 339 640 327"></path>
+</g>
+<g id="sea-turbines">
+<use href="#sea-turbine" x="414" y="408"></use><use href="#sea-turbine" x="470" y="414"></use><use href="#sea-turbine" x="526" y="420"></use>
+<use href="#sea-turbine" x="410" y="438"></use><use href="#sea-turbine" x="466" y="444"></use><use href="#sea-turbine" x="522" y="450"></use>
+<use href="#sea-turbine" x="406" y="468"></use><use href="#sea-turbine" x="462" y="474"></use><use href="#sea-turbine" x="518" y="480"></use>
+</g>
+<g id="sea-vessels">
+<use href="#sea-boat" x="334" y="92"></use><use href="#sea-boat" x="392" y="156"></use><use href="#sea-boat" x="456" y="84"></use><use href="#sea-boat" x="502" y="146"></use><use href="#sea-boat" x="222" y="322"></use>
+<use href="#sea-ship" transform="translate(296 247) rotate(-2)"></use><use href="#sea-ship" transform="translate(500 304) rotate(20)"></use>
+</g>
+<g class="s-label">
+<text x="202" y="136">해양관광</text>
+<text x="418" y="124">어업활동보호</text>
+<text x="222" y="232" class="s-minor">항만·항행</text>
+<text x="240" y="384" class="s-minor">환경·생태계관리</text>
+<text x="474" y="386">에너지개발</text>
+</g>
+<g class="s-note s-minor">
+<text x="392" y="234">항로</text><text x="524" y="290">상선</text><text x="246" y="326">어선</text>
+</g>
+<g class="s-num s-minor"><text x="196" y="540">10</text><text x="284" y="540">20</text><text x="396" y="540">50</text><text x="352" y="30">20</text><text x="462" y="30">50</text><text x="576" y="30">100</text></g>
+<g class="s-north" transform="translate(600 92)"><path d="M0 20V-18M-7 -6L0 -20L7 -6"></path><text x="0" y="-27">N</text></g>
+<g class="s-scale" transform="translate(468 532)"><path d="M0 0H120M0 -5V5M60 -5V5M120 -5V5"></path><path class="s-solid" d="M0 -2H60V2H0Z"></path><text x="0" y="-10">0</text><text x="60" y="-10">5</text><text x="120" y="-10">10 km</text></g>
+<path class="s-corner" d="M12 30V12H30M610 12H628V30M628 530V548H610M30 548H12V530"></path>
+</svg>
+<canvas role="img" hidden=""></canvas></div></div><div class="h-controls" hidden=""><div class="h-tabs" role="tablist" aria-label="도면 장면"><button type="button" role="tab" id="sea-tab-1" aria-controls="sea-stage" aria-selected="false" data-scene="msp" data-note="바다의 쓰임을 나누고, 서로 부딪히는 곳을 찾습니다." data-alt="가상 해역에 용도구역 다섯 개가 차례로 칠해지고, 새 풍력 후보 구역이 어업활동보호 구역과 겹치는 곳이 표시된다."><span class="h-num">01</span> 해양공간계획·정책</button><button type="button" role="tab" id="sea-tab-2" aria-controls="sea-stage" aria-selected="false" data-scene="marine-ai" data-note="흩어진 관측을 유형으로 묶고, 질문에 맞는 해역을 찾습니다." data-alt="바다에 흩어진 관측점이 어업 활동, 생태 자료, 바람 조건으로 묶이고, 어업과 겹치지 않는 풍력 후보지를 묻는 질문에 맞는 구역이 강조된다."><span class="h-num">02</span> 해양 AI·GeoAI</button><button type="button" role="tab" id="sea-tab-3" aria-controls="sea-stage" aria-selected="false" data-scene="digital-twin" data-note="계획이 바뀌면 뱃길이 어떻게 달라지는지 미리 봅니다." data-alt="상선이 항로를 따라 오가다가, 항로 위에 풍력단지가 들어서자 남쪽으로 돌아가는 새 항로로 다닌다."><span class="h-num">03</span> 디지털 트윈·시뮬레이션</button><button type="button" role="tab" id="sea-tab-4" aria-controls="sea-stage" aria-selected="false" data-scene="s100" data-note="따로 있던 해양정보를 한 장의 해도로 겹쳐 봅니다." data-alt="수심, 항로, 해류 정보가 세 층으로 나뉘었다가 한 장의 해도로 겹친다."><span class="h-num">04</span> S-100·해양디지털</button></div><div class="h-note-row"><p class="h-note"></p><button type="button" class="h-pause" aria-label="도면 일시정지"><svg viewbox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 6v12M16 6v12"></path><path class="i-play" d="M8 5l11 7-11 7z"></path></svg></button></div></div><figcaption>설명을 위해 만든 가상의 해역입니다</figcaption></figure></div>
+<section class="h-section"><p class="h-label"><span class="h-num">01</span> <span>연구 주제</span></p><div class="h-main"><h2 class="no-anchor">바다 이용을 둘러싼 네 가지 질문</h2><div class="h-cards"><div class="h-card"><div class="h-card-top"><span class="h-num" aria-hidden="true">01</span><svg class="h-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14M3 13l6-2 6 2 6-2"></path></svg></div><h3 class="h-card-title no-anchor"><a href="research.html#msp">해양공간계획·정책</a></h3><p class="h-question">서로 부딪히는 바다 이용을 어떤 기준으로 조정할 것인가</p><ul class="h-tags"><li>해양공간계획(MSP)</li><li>해양공간정책</li></ul></div><div class="h-card"><div class="h-card-top"><span class="h-num" aria-hidden="true">02</span><svg class="h-icon" viewbox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="9" r="2"></circle><circle cx="12" cy="4.5" r="2"></circle><circle cx="19" cy="9" r="2"></circle><path d="M6.7 7.9l3.6-2.3M13.7 5.6l3.6 2.3M7 9h10"></path><path d="M3 15c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0 3-1.4 4.5 0 3 1.4 4.5 0M3 19.5c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0 3-1.4 4.5 0 3 1.4 4.5 0"></path></svg></div><h3 class="h-card-title no-anchor"><a href="research.html#marine-ai">해양 AI·GeoAI</a></h3><p class="h-question">AI의 공간분석 결과를 정책 판단에 어디까지 믿고 쓸 수 있는가</p><ul class="h-tags"><li>해양 AI 모델</li><li>GeoAI</li><li>LLM 기반 공간분석</li><li>자연어 GIS(NL2GIS)</li><li>위성영상 기반 해양 모니터링</li></ul></div><div class="h-card"><div class="h-card-top"><span class="h-num" aria-hidden="true">03</span><svg class="h-icon" viewbox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="1"></rect><path d="M18 9h2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1v-2" stroke-dasharray="2.5 2"></path><path d="M6 11l2.5-3 2 2L12 7"></path></svg></div><h3 class="h-card-title no-anchor"><a href="research.html#digital-twin">디지털 트윈·시뮬레이션</a></h3><p class="h-question">계획을 바꾸면 바다 이용이 어떻게 달라질지 미리 볼 수 있는가</p><ul class="h-tags"><li>해양 디지털 트윈</li><li>마이크로 시뮬레이션</li></ul></div><div class="h-card"><div class="h-card-top"><span class="h-num" aria-hidden="true">04</span><svg class="h-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 4.5-9 4.5-9-4.5z"></path><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"></path></svg></div><h3 class="h-card-title no-anchor"><a href="research.html#s100">S-100·해양디지털</a></h3><p class="h-question">표준화된 해양정보를 어떻게 실제 서비스로 연결할 것인가</p><ul class="h-tags"><li>S-100</li><li>해양정보 서비스</li><li>해양디지털 전략</li></ul></div></div></div></section>
+<section class="h-section"><p class="h-label"><span class="h-num">02</span> <span>대표 성과</span></p><div class="h-main"><h2 class="no-anchor">먼저 소개하는 성과</h2><ul class="h-list"><li><span class="h-item">생성형 AI 기반 공간정보 기술(GeoAGI)의 진화: 문헌 고찰을 통한 추진 전략 도출</span><span class="h-meta">2026 · 논문 · 대한지리학회지 61(1), 55–68</span></li></ul></div></section><section class="h-section"><p class="h-label"><span class="h-num">03</span> <span>최근 글</span></p><div class="h-main"><h2 class="no-anchor">최근에 쓴 글</h2><ul class="h-list"><li><a class="h-item" href="notes/20261223-geoagi-review.html">GeoAI 다음은 무엇인가: GeoAGI 논문 해설</a><span class="h-meta">2026.12.23 · 논문 해설</span></li></ul></div></section>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "복사완료!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "복사완료!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ocean2ai\.github\.io\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"스크롤 가능한 코드","output":"스크롤 가능한 출력"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<div class="f-info"><a href="mailto:sjcho@kmi.re.kr">sjcho@kmi.re.kr</a><span>개인 연구 블로그이며 소속 기관의 공식 입장이 아닙니다</span></div>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script src="sea-figure.js"></script>
+
+
+
+
+</body></html>
