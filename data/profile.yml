@@ -52,6 +52,11 @@ career:
   role: 부연구위원
   role_en: Associate Research Fellow
   current: true
+- start: '2024'
+  end: '2026'
+  org: 한국해양수산개발원
+  org_en: Korea Maritime Institute (KMI)
+  role: 연구실장
 - start: '2018'
   end: '2020'
   org: 명지대학교
@@ -62,10 +67,18 @@ career:
   org: 아주대학교
   org_en: Ajou University
   role: 전임연구원
+- start: '2015'
+  end: '2015'
+  org: 이화여자대학교 사회과교육과
+  role: GIS 강사
 - start: '2011'
   end: '2015'
   org: Hasselt University
   role: 박사과정 연구원
+- start: '2007'
+  end: '2008'
+  org: 국토연구원
+  role: 위촉연구원
 education:
 - year: '2020'
   degree: 박사

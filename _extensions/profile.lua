@@ -65,6 +65,7 @@ end
 local function period(item)
   local first, last = date(item.start), date(item["end"])
   if not last and item.current == true then last = "현재" end
+  if first and first == last then return first end
   if first and last then return first .. " – " .. last end
   if first then return first .. " –" end
   return last and ("– " .. last)
