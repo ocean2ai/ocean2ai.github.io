@@ -1,4 +1,4 @@
-# 노트 본문은 밝은 바탕으로 보인다 (styles.scss의 body.post)
+# 노트 본문의 글 간격과 제목 줄을 따로 정한다 (styles.scss의 body.post)
 body-classes: post
 language:
   repo-action-links-edit: "GitHub에서 수정"
